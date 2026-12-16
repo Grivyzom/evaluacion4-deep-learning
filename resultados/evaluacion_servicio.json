@@ -1,0 +1,13 @@
+{
+  "umbral": 0.6,
+  "derivadas_a_revision": 0.0558,
+  "accuracy_automaticas": 0.9484,
+  "accuracy_derivadas": 0.5067,
+  "errores_capturados": 0.3607,
+  "foto_simulada": {
+    "n": 2000,
+    "accuracy_28x28_directo": 0.9165,
+    "accuracy_foto_simulada": 0.9195,
+    "rechazos": 0
+  }
+}

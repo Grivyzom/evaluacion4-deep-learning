@@ -1,0 +1,148 @@
+{
+  "fecha": "2026-12-16 02:42:11 -0300",
+  "url": "http://127.0.0.1:8000",
+  "salud": {
+    "estado": "ok",
+    "servicio": "1.0.0",
+    "modelo": "v1.1.0",
+    "variante": "ONNX poda 50 % + INT8",
+    "archivo": "cnn_poda_magnitud_int8.onnx"
+  },
+  "validas": [
+    {
+      "archivo": "clase_0.png",
+      "indice_test": 19,
+      "real": "Camiseta/Top",
+      "estado": 200,
+      "prediccion": "Camiseta/Top",
+      "confianza": 0.9647,
+      "correcta": true,
+      "respuesta_ms": 9.6
+    },
+    {
+      "archivo": "clase_1.png",
+      "indice_test": 2,
+      "real": "Pantalón",
+      "estado": 200,
+      "prediccion": "Pantalón",
+      "confianza": 0.9961,
+      "correcta": true,
+      "respuesta_ms": 3.49
+    },
+    {
+      "archivo": "clase_2.png",
+      "indice_test": 1,
+      "real": "Suéter",
+      "estado": 200,
+      "prediccion": "Suéter",
+      "confianza": 0.9961,
+      "correcta": true,
+      "respuesta_ms": 3.21
+    },
+    {
+      "archivo": "clase_3.png",
+      "indice_test": 13,
+      "real": "Vestido",
+      "estado": 200,
+      "prediccion": "Vestido",
+      "confianza": 0.9922,
+      "correcta": true,
+      "respuesta_ms": 2.46
+    },
+    {
+      "archivo": "clase_4.png",
+      "indice_test": 6,
+      "real": "Abrigo",
+      "estado": 200,
+      "prediccion": "Suéter",
+      "confianza": 0.651,
+      "correcta": false,
+      "respuesta_ms": 2.44
+    },
+    {
+      "archivo": "clase_5.png",
+      "indice_test": 8,
+      "real": "Sandalia",
+      "estado": 200,
+      "prediccion": "Sandalia",
+      "confianza": 0.9961,
+      "correcta": true,
+      "respuesta_ms": 2.4
+    },
+    {
+      "archivo": "clase_6.png",
+      "indice_test": 4,
+      "real": "Camisa",
+      "estado": 200,
+      "prediccion": "Camisa",
+      "confianza": 0.7451,
+      "correcta": true,
+      "respuesta_ms": 2.22
+    },
+    {
+      "archivo": "clase_7.png",
+      "indice_test": 9,
+      "real": "Zapatilla",
+      "estado": 200,
+      "prediccion": "Zapatilla",
+      "confianza": 0.9961,
+      "correcta": true,
+      "respuesta_ms": 2.83
+    },
+    {
+      "archivo": "clase_8.png",
+      "indice_test": 18,
+      "real": "Bolso",
+      "estado": 200,
+      "prediccion": "Bolso",
+      "confianza": 0.9961,
+      "correcta": true,
+      "respuesta_ms": 2.26
+    },
+    {
+      "archivo": "clase_9.png",
+      "indice_test": 0,
+      "real": "Botín",
+      "estado": 200,
+      "prediccion": "Botín",
+      "confianza": 0.9961,
+      "correcta": true,
+      "respuesta_ms": 2.67
+    }
+  ],
+  "invalidas": [
+    {
+      "caso": "Texto renombrado como PNG",
+      "esperado": 422,
+      "estado": 422,
+      "respuesta_ms": 28.43,
+      "codigo": "imagen_invalida",
+      "mensaje": "El contenido no es una imagen PNG, JPEG o WEBP legible."
+    },
+    {
+      "caso": "PNG truncado",
+      "esperado": 422,
+      "estado": 422,
+      "respuesta_ms": 2.32,
+      "codigo": "imagen_invalida",
+      "mensaje": "El contenido no es una imagen PNG, JPEG o WEBP legible."
+    },
+    {
+      "caso": "Documento PDF",
+      "esperado": 415,
+      "estado": 415,
+      "respuesta_ms": 1.77,
+      "codigo": "tipo_no_permitido",
+      "mensaje": "Solo se aceptan PNG, JPEG o WEBP."
+    },
+    {
+      "caso": "Archivo de 6 MB",
+      "esperado": 413,
+      "estado": 413,
+      "respuesta_ms": 5.63,
+      "codigo": "archivo_muy_grande",
+      "mensaje": "El archivo supera 5120 KB."
+    }
+  ],
+  "disponible_tras_errores": true
+}

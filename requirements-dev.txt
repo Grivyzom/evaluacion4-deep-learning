@@ -1,0 +1,6 @@
+# Pruebas, control de calidad y benchmark ONNX
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+scikit-learn==1.10.0
+psutil==7.2.2

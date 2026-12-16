@@ -1,0 +1,42 @@
+{
+  "clase_0.png": {
+    "clase_real": "Camiseta/Top",
+    "indice_test": 19
+  },
+  "clase_1.png": {
+    "clase_real": "Pantalón",
+    "indice_test": 2
+  },
+  "clase_2.png": {
+    "clase_real": "Suéter",
+    "indice_test": 1
+  },
+  "clase_3.png": {
+    "clase_real": "Vestido",
+    "indice_test": 13
+  },
+  "clase_4.png": {
+    "clase_real": "Abrigo",
+    "indice_test": 6
+  },
+  "clase_5.png": {
+    "clase_real": "Sandalia",
+    "indice_test": 8
+  },
+  "clase_6.png": {
+    "clase_real": "Camisa",
+    "indice_test": 4
+  },
+  "clase_7.png": {
+    "clase_real": "Zapatilla",
+    "indice_test": 9
+  },
+  "clase_8.png": {
+    "clase_real": "Bolso",
+    "indice_test": 18
+  },
+  "clase_9.png": {
+    "clase_real": "Botín",
+    "indice_test": 0
+  }
+}
