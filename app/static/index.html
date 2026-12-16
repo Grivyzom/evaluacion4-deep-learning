@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificador de prendas</title>
+<style>
+  :root { color-scheme: light; --tinta:#1d2730; --suave:#5d6b76; --linea:#d5dce1; --acento:#0b6e69; --error:#a3261b; }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.5 system-ui,"Segoe UI",sans-serif; color:var(--tinta); background:#f4f6f7 }
+  main { max-width:860px; margin:0 auto; padding:40px 20px }
+  h1 { font-size:1.7rem; line-height:1.2; margin:0 0 6px }
+  .sub { color:var(--suave); margin:0 0 28px }
+  .panel { display:grid; grid-template-columns:1fr 1fr; gap:28px; background:#fff; border:1px solid var(--linea); border-radius:8px; padding:24px }
+  @media (max-width:640px){ .panel{ grid-template-columns:1fr } }
+  .zona { display:grid; place-items:center; min-height:260px; border:2px dashed var(--linea); border-radius:8px; text-align:center; color:var(--suave); cursor:pointer; padding:14px }
+  .zona:hover,.zona.encima { border-color:var(--acento) }
+  input:focus-visible + .zona { outline:3px solid var(--acento); outline-offset:2px }
+  .zona img { max-width:100%; width:200px; max-height:230px; object-fit:contain; image-rendering:pixelated }
+  .oculto { position:absolute; opacity:0; width:1px; height:1px }
+  .clase { font-size:1.8rem; font-weight:700; line-height:1.2; margin:0 0 4px }
+  .fila { margin-top:14px } .fila div:first-child { display:flex; justify-content:space-between }
+  .barra { height:8px; background:#e6ebee; border-radius:4px; overflow:hidden }
+  .barra i { display:block; height:100%; background:var(--acento) }
+  .aviso { margin-top:16px; padding:10px 12px; background:#fff5dc; border-radius:6px }
+  .error { color:var(--error); font-weight:600 }
+  .meta { margin-top:18px; font-size:.86rem; color:var(--suave) }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clasificador de prendas</h1>
+  <p class="sub">Sube una imagen de una sola prenda sobre fondo liso. PNG, JPEG o WEBP, hasta 5 MB.</p>
+  <section class="panel">
+    <div>
+      <input class="oculto" id="archivo" type="file" accept="image/png,image/jpeg,image/webp">
+      <label class="zona" for="archivo" id="zona">Elige una imagen o arrástrala aquí</label>
+    </div>
+    <div id="resultado" aria-live="polite"><p class="sub">La predicción aparecerá aquí.</p></div>
+  </section>
+  <p class="meta" id="estado">Consultando el servicio…</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const pct = v => (v * 100).toFixed(1).replace('.', ',') + ' %';
+const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
+let url;
+async function enviar(f) {
+  if (!f) return;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f);
+  const img = el('img'); img.alt = 'Imagen enviada'; img.src = url;
+  img.onerror = () => $('zona').replaceChildren('Sin vista previa. Elige otra imagen.');
+  $('zona').replaceChildren(img);
+  $('resultado').replaceChildren(el('p', 'sub', 'Clasificando…'));
+  const cuerpo = new FormData(); cuerpo.append('archivo', f);
+  try {
+    const r = await fetch('predecir', { method:'POST', body:cuerpo });
+    const d = await r.json();
+    if (!r.ok) { $('resultado').replaceChildren(el('p', 'error', d.error.mensaje), el('p', 'meta', `Código ${r.status}: ${d.error.codigo}`)); return; }
+    const nodos = [el('p', 'clase', d.clase)];
+    for (const t of d.top3) {
+      const fila = el('div', 'fila'), txt = el('div'), barra = el('div', 'barra'), i = el('i');
+      txt.append(el('span', '', t.clase), el('span', '', pct(t.confianza)));
+      i.style.width = t.confianza * 100 + '%'; barra.append(i); fila.append(txt, barra); nodos.push(fila);
+    }
+    if (d.requiere_revision) nodos.push(el('p', 'aviso', 'Confianza baja: conviene que una persona revise esta imagen.'));
+    nodos.push(el('p', 'meta', `Inferencia: ${String(d.inferencia_ms).replace('.', ',')} ms. Respuesta total: ${r.headers.get('X-Tiempo-Ms').replace('.', ',')} ms.`));
+    $('resultado').replaceChildren(...nodos);
+  } catch { $('resultado').replaceChildren(el('p', 'error', 'No hay conexión con el servicio. Revisa que esté en ejecución.')); }
+}
+$('archivo').onchange = e => { enviar(e.target.files[0]); e.target.value = ''; };
+for (const t of ['dragover', 'dragleave', 'drop']) $('zona').addEventListener(t, e => {
+  e.preventDefault(); $('zona').classList.toggle('encima', t === 'dragover');
+  if (t === 'drop') enviar(e.dataTransfer.files[0]);
+});
+fetch('salud').then(r => r.json()).then(d => $('estado').textContent = `Servicio activo. Modelo ${d.modelo} (${d.variante}).`)
+  .catch(() => $('estado').textContent = 'El servicio no responde.');
+</script>
+</body>
+</html>

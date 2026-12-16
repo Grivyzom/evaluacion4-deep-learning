@@ -1,0 +1,7 @@
+# Servicio de inferencia (Python 3.12 o 3.13). No incluye TensorFlow.
+fastapi==0.168.1
+uvicorn==0.57.0
+python-multipart==0.0.34
+onnxruntime==1.32.0
+numpy==2.5.5
+pillow==13.0.0
