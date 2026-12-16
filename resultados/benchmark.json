@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-16 02:40 -0300",
+  "fecha": "2026-12-16 11:58 -0300",
   "hardware": {
     "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
     "nucleos_logicos": 2,
@@ -29,17 +29,17 @@
       "archivo": "cnn_propia_original.keras",
       "tamano_mb": 3.607,
       "tamano_gzip_mb": 3.226,
-      "latencia_media_ms": 1.2,
-      "latencia_p95_ms": 1.664,
+      "latencia_media_ms": 1.398,
+      "latencia_p95_ms": 1.974,
       "media_por_ronda_ms": [
-        1.141,
-        1.244,
-        0.99,
-        1.449,
-        1.174
+        1.368,
+        1.346,
+        1.354,
+        1.621,
+        1.3
       ],
-      "ram_mb": 565.4,
-      "ram_pico_mb": 565.0,
+      "ram_mb": 565.8,
+      "ram_pico_mb": 565.4,
       "validacion": {
         "accuracy": 0.9205,
         "f1_macro": 0.920280367633044
@@ -54,17 +54,17 @@
       "archivo": "cnn_fp32.onnx",
       "tamano_mb": 1.167,
       "tamano_gzip_mb": 1.084,
-      "latencia_media_ms": 0.453,
-      "latencia_p95_ms": 0.616,
+      "latencia_media_ms": 0.52,
+      "latencia_p95_ms": 0.816,
       "media_por_ronda_ms": [
-        0.448,
-        0.542,
-        0.41,
+        0.437,
+        0.722,
         0.451,
-        0.413
+        0.51,
+        0.479
       ],
-      "ram_mb": 67.4,
-      "ram_pico_mb": 67.3,
+      "ram_mb": 67.7,
+      "ram_pico_mb": 67.6,
       "validacion": {
         "accuracy": 0.9205,
         "f1_macro": 0.920280367633044
@@ -78,50 +78,50 @@
       "variante": "ONNX INT8 dinámico",
       "archivo": "cnn_int8_dinamico.onnx",
       "tamano_mb": 0.311,
-      "tamano_gzip_mb": 0.255,
-      "latencia_media_ms": 0.715,
-      "latencia_p95_ms": 0.82,
+      "tamano_gzip_mb": 0.226,
+      "latencia_media_ms": 0.713,
+      "latencia_p95_ms": 0.867,
       "media_por_ronda_ms": [
-        0.713,
-        0.715,
-        0.747,
-        0.7,
-        0.701
+        0.69,
+        0.705,
+        0.733,
+        0.685,
+        0.752
       ],
-      "ram_mb": 64.0,
-      "ram_pico_mb": 63.9,
+      "ram_mb": 64.2,
+      "ram_pico_mb": 64.1,
       "validacion": {
-        "accuracy": 0.9206666666666666,
-        "f1_macro": 0.9204357510260481
+        "accuracy": 0.92175,
+        "f1_macro": 0.9213997566643919
       },
       "prueba": {
-        "accuracy": 0.9096,
-        "f1_macro": 0.9090467577973698
+        "accuracy": 0.9106,
+        "f1_macro": 0.9099405612801836
       }
     },
     {
       "variante": "ONNX INT8 estático",
       "archivo": "cnn_int8_estatico.onnx",
       "tamano_mb": 0.326,
-      "tamano_gzip_mb": 0.275,
-      "latencia_media_ms": 0.186,
-      "latencia_p95_ms": 0.231,
+      "tamano_gzip_mb": 0.244,
+      "latencia_media_ms": 0.241,
+      "latencia_p95_ms": 0.486,
       "media_por_ronda_ms": [
+        0.178,
         0.18,
-        0.183,
-        0.185,
-        0.182,
-        0.201
+        0.195,
+        0.412,
+        0.241
       ],
-      "ram_mb": 63.8,
-      "ram_pico_mb": 63.7,
+      "ram_mb": 64.0,
+      "ram_pico_mb": 63.8,
       "validacion": {
-        "accuracy": 0.9198333333333333,
-        "f1_macro": 0.9193250417043256
+        "accuracy": 0.9205833333333333,
+        "f1_macro": 0.9200046352336828
       },
       "prueba": {
-        "accuracy": 0.9096,
-        "f1_macro": 0.9088644256291222
+        "accuracy": 0.9109,
+        "f1_macro": 0.9099981633255088
       }
     },
     {
@@ -129,17 +129,17 @@
       "archivo": "cnn_poda_magnitud.onnx",
       "tamano_mb": 1.167,
       "tamano_gzip_mb": 0.639,
-      "latencia_media_ms": 0.435,
-      "latencia_p95_ms": 0.651,
+      "latencia_media_ms": 0.477,
+      "latencia_p95_ms": 0.74,
       "media_por_ronda_ms": [
-        0.606,
-        0.4,
-        0.38,
         0.384,
-        0.404
+        0.683,
+        0.471,
+        0.4,
+        0.446
       ],
-      "ram_mb": 67.4,
-      "ram_pico_mb": 67.3,
+      "ram_mb": 67.6,
+      "ram_pico_mb": 67.5,
       "validacion": {
         "accuracy": 0.9246666666666666,
         "f1_macro": 0.924365403465153
@@ -153,25 +153,25 @@
       "variante": "ONNX poda magnitud 50 % + INT8",
       "archivo": "cnn_poda_magnitud_int8.onnx",
       "tamano_mb": 0.326,
-      "tamano_gzip_mb": 0.197,
-      "latencia_media_ms": 0.202,
-      "latencia_p95_ms": 0.306,
+      "tamano_gzip_mb": 0.18,
+      "latencia_media_ms": 0.204,
+      "latencia_p95_ms": 0.297,
       "media_por_ronda_ms": [
-        0.248,
-        0.185,
+        0.177,
+        0.189,
+        0.194,
         0.179,
-        0.206,
-        0.191
+        0.283
       ],
-      "ram_mb": 63.8,
-      "ram_pico_mb": 63.7,
+      "ram_mb": 64.0,
+      "ram_pico_mb": 63.8,
       "validacion": {
-        "accuracy": 0.92375,
-        "f1_macro": 0.9232125202670565
+        "accuracy": 0.9238333333333333,
+        "f1_macro": 0.9233437929869213
       },
       "prueba": {
         "accuracy": 0.913,
-        "f1_macro": 0.9123039561008868
+        "f1_macro": 0.9123008910143738
       }
     },
     {
@@ -179,17 +179,17 @@
       "archivo": "cnn_poda_estructurada.onnx",
       "tamano_mb": 0.593,
       "tamano_gzip_mb": 0.549,
-      "latencia_media_ms": 0.501,
-      "latencia_p95_ms": 0.634,
+      "latencia_media_ms": 0.486,
+      "latencia_p95_ms": 0.59,
       "media_por_ronda_ms": [
-        0.557,
-        0.519,
-        0.464,
-        0.471,
-        0.492
+        0.459,
+        0.505,
+        0.476,
+        0.526,
+        0.464
       ],
-      "ram_mb": 64.0,
-      "ram_pico_mb": 63.9,
+      "ram_mb": 64.1,
+      "ram_pico_mb": 64.0,
       "validacion": {
         "accuracy": 0.9139166666666667,
         "f1_macro": 0.9146850514399754
@@ -203,25 +203,25 @@
       "variante": "ONNX poda estructurada 30 % + INT8",
       "archivo": "cnn_poda_estructurada_int8.onnx",
       "tamano_mb": 0.176,
-      "tamano_gzip_mb": 0.144,
-      "latencia_media_ms": 0.18,
-      "latencia_p95_ms": 0.273,
+      "tamano_gzip_mb": 0.128,
+      "latencia_media_ms": 0.242,
+      "latencia_p95_ms": 0.408,
       "media_por_ronda_ms": [
-        0.2,
-        0.178,
-        0.15,
-        0.214,
+        0.324,
+        0.296,
+        0.285,
+        0.148,
         0.159
       ],
       "ram_mb": 63.8,
-      "ram_pico_mb": 63.6,
+      "ram_pico_mb": 63.7,
       "validacion": {
-        "accuracy": 0.9159166666666667,
-        "f1_macro": 0.916461594429044
+        "accuracy": 0.9155833333333333,
+        "f1_macro": 0.9161509970572
       },
       "prueba": {
-        "accuracy": 0.9069,
-        "f1_macro": 0.9072263621561861
+        "accuracy": 0.9048,
+        "f1_macro": 0.9052137172290156
       }
     },
     {
@@ -229,17 +229,17 @@
       "archivo": "cnn_poda_alineada.onnx",
       "tamano_mb": 0.648,
       "tamano_gzip_mb": 0.599,
-      "latencia_media_ms": 0.217,
-      "latencia_p95_ms": 0.296,
+      "latencia_media_ms": 0.212,
+      "latencia_p95_ms": 0.293,
       "media_por_ronda_ms": [
-        0.258,
-        0.207,
-        0.221,
-        0.196,
+        0.194,
+        0.268,
+        0.199,
+        0.197,
         0.202
       ],
-      "ram_mb": 65.2,
-      "ram_pico_mb": 65.2,
+      "ram_mb": 65.4,
+      "ram_pico_mb": 65.4,
       "validacion": {
         "accuracy": 0.9105,
         "f1_macro": 0.9112696345231672
@@ -253,25 +253,25 @@
       "variante": "ONNX poda alineada + INT8",
       "archivo": "cnn_poda_alineada_int8.onnx",
       "tamano_mb": 0.19,
-      "tamano_gzip_mb": 0.156,
-      "latencia_media_ms": 0.15,
-      "latencia_p95_ms": 0.215,
+      "tamano_gzip_mb": 0.14,
+      "latencia_media_ms": 0.158,
+      "latencia_p95_ms": 0.28,
       "media_por_ronda_ms": [
-        0.185,
-        0.142,
         0.128,
-        0.13,
-        0.164
+        0.246,
+        0.136,
+        0.127,
+        0.155
       ],
-      "ram_mb": 63.4,
-      "ram_pico_mb": 63.3,
+      "ram_mb": 63.5,
+      "ram_pico_mb": 63.4,
       "validacion": {
-        "accuracy": 0.91125,
-        "f1_macro": 0.9118012484078791
+        "accuracy": 0.9084166666666667,
+        "f1_macro": 0.90928993638953
       },
       "prueba": {
-        "accuracy": 0.9007,
-        "f1_macro": 0.9010175894472298
+        "accuracy": 0.8969,
+        "f1_macro": 0.8975727890156009
       }
     }
   ]

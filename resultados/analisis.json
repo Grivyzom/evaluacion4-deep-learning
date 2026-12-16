@@ -2,23 +2,23 @@
   "f1_por_clase": {
     "Camiseta/Top": {
       "original": 0.8621,
-      "produccion": 0.8622
+      "produccion": 0.8605
     },
     "Pantalón": {
       "original": 0.9895,
-      "produccion": 0.991
+      "produccion": 0.99
     },
     "Suéter": {
       "original": 0.8724,
-      "produccion": 0.8795
+      "produccion": 0.8796
     },
     "Vestido": {
       "original": 0.9148,
-      "produccion": 0.9196
+      "produccion": 0.9214
     },
     "Abrigo": {
       "original": 0.8567,
-      "produccion": 0.8581
+      "produccion": 0.8584
     },
     "Sandalia": {
       "original": 0.9777,
@@ -34,7 +34,7 @@
     },
     "Bolso": {
       "original": 0.9846,
-      "produccion": 0.9866
+      "produccion": 0.9871
     },
     "Botín": {
       "original": 0.9581,
@@ -42,19 +42,19 @@
     }
   },
   "mcnemar": {
-    "solo_acierta_original": 116,
-    "solo_acierta_produccion": 145,
-    "p_valor": 0.0829
+    "solo_acierta_original": 114,
+    "solo_acierta_produccion": 143,
+    "p_valor": 0.0805
   },
   "matriz_confusion_produccion": [
     [
-      851,
+      848,
       0,
-      15,
-      14,
-      2,
+      17,
+      13,
+      3,
       0,
-      111,
+      112,
       0,
       7,
       0
@@ -72,25 +72,25 @@
       0
     ],
     [
-      18,
+      17,
       1,
-      894,
-      11,
-      39,
+      899,
+      10,
+      37,
       0,
-      36,
+      35,
       0,
       1,
       0
     ],
     [
-      7,
       7,
       8,
-      921,
+      9,
+      920,
       23,
       1,
-      32,
+      31,
       0,
       1,
       0
@@ -98,11 +98,11 @@
     [
       0,
       0,
-      50,
-      27,
-      886,
+      51,
+      26,
+      885,
       0,
-      36,
+      37,
       0,
       1,
       0
@@ -120,15 +120,15 @@
       5
     ],
     [
-      95,
-      2,
-      64,
-      23,
-      115,
+      96,
+      3,
+      66,
+      21,
+      114,
       0,
       694,
       0,
-      7,
+      6,
       0
     ],
     [

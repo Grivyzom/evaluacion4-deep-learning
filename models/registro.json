@@ -1,5 +1,5 @@
 {
-  "activa": "v1.1.0",
+  "activa": "v1.1.1",
   "versiones": {
     "v1.0.0": {
       "archivo": "cnn_fp32.onnx",
@@ -9,13 +9,13 @@
       "f1_macro_prueba": 0.9096,
       "nota": "Equivalente al modelo de la Evaluación 3. Versión estable para reversión."
     },
-    "v1.1.0": {
+    "v1.1.1": {
       "archivo": "cnn_poda_magnitud_int8.onnx",
       "variante": "ONNX poda 50 % + INT8",
-      "sha256": "3c8efdd78435fe6063ec1924292ba62c63bad36a09fc49eabfe45a0de2a0689f",
+      "sha256": "fdc1b1c3b6af25aaa87a5ca6cd55bef299de30bd967c5eac13404bc9db712c24",
       "accuracy_prueba": 0.913,
       "f1_macro_prueba": 0.9123,
-      "nota": "Versión de producción seleccionada."
+      "nota": "Versión de producción. Pesos de 7 bits: corrige la pérdida de calidad de v1.1.0 en CPU sin VNNI."
     }
   }
 }

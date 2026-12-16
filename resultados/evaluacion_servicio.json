@@ -1,12 +1,12 @@
 {
   "umbral": 0.6,
-  "derivadas_a_revision": 0.0558,
+  "derivadas_a_revision": 0.0552,
   "accuracy_automaticas": 0.9484,
-  "accuracy_derivadas": 0.5067,
-  "errores_capturados": 0.3607,
+  "accuracy_derivadas": 0.503,
+  "errores_capturados": 0.36,
   "foto_simulada": {
     "n": 2000,
-    "accuracy_28x28_directo": 0.9165,
+    "accuracy_28x28_directo": 0.9145,
     "accuracy_foto_simulada": 0.9195,
     "rechazos": 0
   }

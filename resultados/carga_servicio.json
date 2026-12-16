@@ -1,14 +1,14 @@
 {
   "secuencial": {
     "n": 500,
-    "media_ms": 2.73,
-    "p95_ms": 3.5
+    "media_ms": 2.6,
+    "p95_ms": 4.01
   },
   "concurrencia_10": {
     "n": 2000,
-    "media_ms": 17.07,
-    "p95_ms": 24.06,
-    "solicitudes_por_segundo": 582,
+    "media_ms": 17.84,
+    "p95_ms": 27.34,
+    "solicitudes_por_segundo": 558,
     "errores": 0
   }
 }

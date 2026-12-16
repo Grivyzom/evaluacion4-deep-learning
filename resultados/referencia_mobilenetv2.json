@@ -3,9 +3,9 @@
   "medidas": 200,
   "calentamiento": 50,
   "hilos": 1,
-  "latencia_media_ms": 5.74,
-  "latencia_p95_ms": 6.91,
-  "ram_mb": 619.0,
+  "latencia_media_ms": 5.49,
+  "latencia_p95_ms": 6.62,
+  "ram_mb": 620.9,
   "tamano_mb": 25.17,
   "val": {
     "accuracy": 0.918,

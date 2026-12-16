@@ -1,6 +1,10 @@
 """Cuantización INT8 con ONNX Runtime: dinámica y estática (QDQ).
 
 La calibración estática usa 1.000 imágenes de ENTRENAMIENTO (100 por clase).
+
+Los pesos usan 7 bits (reduce_range). En CPU x86 sin instrucciones VNNI, ONNX
+Runtime suma productos uint8 x int8 en 16 bits y el resultado puede saturarse. Con
+8 bits la accuracy en prueba cayó de 0,9130 a 0,8946 en el equipo Windows del CI.
 """
 from __future__ import annotations
 
@@ -37,7 +41,7 @@ def estatica(origen: Path, destino: Path) -> Path:
     previo = destino.with_suffix(".pre.onnx")
     quant_pre_process(str(origen), str(previo))
     quantize_static(str(previo), str(destino), Lector(muestras_calibracion()),
-                    quant_format=QuantFormat.QDQ, per_channel=True,
+                    quant_format=QuantFormat.QDQ, per_channel=True, reduce_range=True,
                     activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8,
                     calibrate_method=CalibrationMethod.MinMax)
     previo.unlink()
@@ -47,7 +51,7 @@ def estatica(origen: Path, destino: Path) -> Path:
 def dinamica(origen: Path, destino: Path) -> Path:
     previo = destino.with_suffix(".pre.onnx")
     quant_pre_process(str(origen), str(previo))
-    quantize_dynamic(str(previo), str(destino), per_channel=True, weight_type=QuantType.QUInt8)
+    quantize_dynamic(str(previo), str(destino), per_channel=True, reduce_range=True, weight_type=QuantType.QUInt8)
     previo.unlink()
     return destino
 

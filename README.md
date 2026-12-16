@@ -4,11 +4,11 @@ Evaluación 4 de Machine Learning, INACAP Valdivia, sección TIEL26. Autor: Fran
 
 Servicio que recibe una imagen y devuelve la clase de la prenda con su confianza. Usa la CNN propia de la Evaluación 3 (Fashion-MNIST, 10 clases), podada al 50 %, cuantizada a INT8 y ejecutada con ONNX Runtime. No reentrena ni necesita TensorFlow.
 
-| | Keras original | Producción (v1.1.0) |
+| | Keras original | Producción (v1.1.1) |
 |---|---|---|
 | Tamaño | 3,61 MB | 0,33 MB |
-| Latencia media / p95 | 1,20 / 1,66 ms | 0,20 / 0,31 ms |
-| RAM del proceso | 565 MB | 64 MB |
+| Latencia media / p95 | 1,40 / 1,97 ms | 0,20 / 0,30 ms |
+| RAM del proceso | 566 MB | 64 MB |
 | Accuracy / F1 macro en prueba | 0,9101 / 0,9096 | 0,9130 / 0,9123 |
 
 Medido con 1 hilo y 1.000 inferencias por variante. Tabla completa, hardware y versiones en `resultados/benchmark.json`.
@@ -37,9 +37,9 @@ En PowerShell use `curl.exe` en lugar de `curl`.
   "confianza": 0.9961,
   "requiere_revision": false,
   "top3": [{"clase": "Botín", "confianza": 0.9961}, {"clase": "Bolso", "confianza": 0.0}, {"clase": "Zapatilla", "confianza": 0.0}],
-  "modelo": "v1.1.0",
-  "inferencia_ms": 0.579,
-  "id_solicitud": "4463a4ee2374"
+  "modelo": "v1.1.1",
+  "inferencia_ms": 0.829,
+  "id_solicitud": "03a14c98e784"
 }
 ```
 
@@ -60,7 +60,7 @@ python -m venv .venv                      # si aún no existe
 # Windows: .venv\Scripts\activate         Linux/macOS: source .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m pytest                          # carga, inferencia, entradas inválidas y reversión
-python scripts/verificar_calidad.py       # accuracy y F1 macro en prueba >= 0,90
+python scripts/verificar_calidad.py       # cada versión: accuracy y F1 macro >= 0,90
 python scripts/probar_servicio.py         # con el servicio ya iniciado: 10 válidas y 4 inválidas
 ```
 
@@ -74,7 +74,7 @@ Están en `models/`. `registro.json` indica la versión activa, el archivo y su 
 |---|---|
 | `cnn_propia_original.keras` | Modelo de la Evaluación 3, sin cambios |
 | `cnn_fp32.onnx` | **v1.0.0**, exportación directa. Versión estable para reversión |
-| `cnn_poda_magnitud_int8.onnx` | **v1.1.0**, versión de producción |
+| `cnn_poda_magnitud_int8.onnx` | **v1.1.1**, versión de producción. Reemplaza a v1.1.0, que perdía calidad en CPU sin instrucciones VNNI |
 | Resto | Variantes evaluadas en el benchmark |
 
 **Actualizar:** agregar el archivo y su entrada en `registro.json`, abrir un pull request y esperar el CI. Luego activar la versión y reiniciar.

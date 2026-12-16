@@ -10,14 +10,14 @@
     "dif_media_probabilidad": 1.1797343546504635e-08
   },
   "ONNX INT8 dinámico": {
-    "clases_distintas": 36,
-    "dif_max_probabilidad": 0.11356416344642639,
-    "dif_media_probabilidad": 0.0007507730042561889
+    "clases_distintas": 71,
+    "dif_max_probabilidad": 0.28790929913520813,
+    "dif_media_probabilidad": 0.0012429978232830763
   },
   "ONNX INT8 estático": {
-    "clases_distintas": 66,
+    "clases_distintas": 102,
     "dif_max_probabilidad": 0.1879972219467163,
-    "dif_media_probabilidad": 0.0014292148407548666
+    "dif_media_probabilidad": 0.0017414892790839076
   },
   "ONNX poda magnitud 50 %": {
     "clases_distintas": 272,
@@ -25,9 +25,9 @@
     "dif_media_probabilidad": 0.006377348676323891
   },
   "ONNX poda magnitud 50 % + INT8": {
-    "clases_distintas": 285,
-    "dif_max_probabilidad": 0.82764732837677,
-    "dif_media_probabilidad": 0.0065012965351343155
+    "clases_distintas": 279,
+    "dif_max_probabilidad": 0.8158826231956482,
+    "dif_media_probabilidad": 0.006553532090038061
   },
   "ONNX poda estructurada 30 %": {
     "clases_distintas": 444,
@@ -35,9 +35,9 @@
     "dif_media_probabilidad": 0.010096907615661621
   },
   "ONNX poda estructurada 30 % + INT8": {
-    "clases_distintas": 420,
+    "clases_distintas": 432,
     "dif_max_probabilidad": 0.8614775538444519,
-    "dif_media_probabilidad": 0.010027957148849964
+    "dif_media_probabilidad": 0.010306142270565033
   },
   "ONNX poda alineada": {
     "clases_distintas": 506,
@@ -45,9 +45,9 @@
     "dif_media_probabilidad": 0.011707345023751259
   },
   "ONNX poda alineada + INT8": {
-    "clases_distintas": 500,
-    "dif_max_probabilidad": 0.8921705484390259,
-    "dif_media_probabilidad": 0.011725612916052341
+    "clases_distintas": 533,
+    "dif_max_probabilidad": 0.8843274116516113,
+    "dif_media_probabilidad": 0.012539032846689224
   },
   "_modelo_onnx": {
     "opset": 17,
