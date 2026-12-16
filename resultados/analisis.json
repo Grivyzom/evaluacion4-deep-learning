@@ -1,0 +1,171 @@
+{
+  "f1_por_clase": {
+    "Camiseta/Top": {
+      "original": 0.8621,
+      "produccion": 0.8622
+    },
+    "Pantalón": {
+      "original": 0.9895,
+      "produccion": 0.991
+    },
+    "Suéter": {
+      "original": 0.8724,
+      "produccion": 0.8795
+    },
+    "Vestido": {
+      "original": 0.9148,
+      "produccion": 0.9196
+    },
+    "Abrigo": {
+      "original": 0.8567,
+      "produccion": 0.8581
+    },
+    "Sandalia": {
+      "original": 0.9777,
+      "produccion": 0.9819
+    },
+    "Camisa": {
+      "original": 0.7306,
+      "produccion": 0.7263
+    },
+    "Zapatilla": {
+      "original": 0.9495,
+      "produccion": 0.956
+    },
+    "Bolso": {
+      "original": 0.9846,
+      "produccion": 0.9866
+    },
+    "Botín": {
+      "original": 0.9581,
+      "produccion": 0.9618
+    }
+  },
+  "mcnemar": {
+    "solo_acierta_original": 116,
+    "solo_acierta_produccion": 145,
+    "p_valor": 0.0829
+  },
+  "matriz_confusion_produccion": [
+    [
+      851,
+      0,
+      15,
+      14,
+      2,
+      0,
+      111,
+      0,
+      7,
+      0
+    ],
+    [
+      1,
+      992,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      18,
+      1,
+      894,
+      11,
+      39,
+      0,
+      36,
+      0,
+      1,
+      0
+    ],
+    [
+      7,
+      7,
+      8,
+      921,
+      23,
+      1,
+      32,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      50,
+      27,
+      886,
+      0,
+      36,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      976,
+      0,
+      18,
+      1,
+      5
+    ],
+    [
+      95,
+      2,
+      64,
+      23,
+      115,
+      0,
+      694,
+      0,
+      7,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      967,
+      0,
+      28
+    ],
+    [
+      2,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      992,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      37,
+      0,
+      957
+    ]
+  ]
+}

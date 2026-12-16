@@ -91,6 +91,7 @@ python -m optimizacion.medir              # benchmark
 python -m optimizacion.consistencia       # ONNX frente a Keras
 python -m optimizacion.seleccionar        # aplica la regla de selección
 python -m optimizacion.evaluar_servicio   # umbral de revisión y fotos simuladas
+python -m optimizacion.analizar           # F1 por clase y prueba de McNemar
 ```
 
 El dataset se descarga solo y se verifica por MD5. Para medir en otro equipo sin TensorFlow: `python -m optimizacion.medir --solo-onnx --salida resultados/benchmark_mi_equipo.json`. Volver a podar cambia los archivos `.onnx`; en ese caso hay que actualizar el SHA-256 en `registro.json`.
