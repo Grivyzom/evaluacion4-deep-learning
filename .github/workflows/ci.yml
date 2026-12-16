@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+    env:
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements-dev.txt
+      - name: Pruebas de carga, inferencia y entradas inválidas
+        run: python -m pytest -v --junitxml=resultado-pruebas.xml
+      - name: Control de calidad del modelo (accuracy y F1 >= 0,90)
+        run: python scripts/verificar_calidad.py
+      - name: Servicio real por HTTP
+        run: |
+          python -m uvicorn app.main:app --port 8000 --no-access-log > servicio.log 2>&1 &
+          python scripts/probar_servicio.py http://127.0.0.1:8000 pruebas-servicio.json
+          cat servicio.log
+      - name: Guardar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-${{ matrix.os }}-py${{ matrix.python }}
+          path: |
+            resultado-pruebas.xml
+            pruebas-servicio.json
+            servicio.log
+
+  docker:
+    name: Imagen Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t clasificador-prendas .
+      - run: docker run -d -p 8000:8000 --name servicio clasificador-prendas
+      - run: python3 scripts/probar_servicio.py http://127.0.0.1:8000 /tmp/pruebas.json
+      - if: always()
+        run: docker logs servicio
