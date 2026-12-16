@@ -1,0 +1,18 @@
+{
+  "modelo": "MobileNetV2 + fine-tuning (Keras)",
+  "medidas": 200,
+  "calentamiento": 50,
+  "hilos": 1,
+  "latencia_media_ms": 5.74,
+  "latencia_p95_ms": 6.91,
+  "ram_mb": 619.0,
+  "tamano_mb": 25.17,
+  "val": {
+    "accuracy": 0.918,
+    "f1_macro": 0.91763336616724
+  },
+  "test": {
+    "accuracy": 0.9101,
+    "f1_macro": 0.9098334509871006
+  }
+}

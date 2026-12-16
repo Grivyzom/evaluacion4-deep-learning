@@ -1,0 +1,62 @@
+{
+  "estructurada_30": {
+    "val_accuracy_antes_de_ajuste": 0.1339,
+    "val_accuracy_por_epoca": [
+      0.8916,
+      0.9044,
+      0.9053,
+      0.9091,
+      0.9139,
+      0.9122
+    ],
+    "segundos": 405.7,
+    "epocas": 6,
+    "lr_inicial": 0.0005,
+    "filtros": {
+      "conv1_a": 22,
+      "conv1_b": 22,
+      "conv2_a": 45,
+      "conv2_b": 45,
+      "conv3_a": 90,
+      "conv3_b": 90
+    },
+    "parametros_antes": 305578,
+    "parametros_despues": 155233
+  },
+  "magnitud_50": {
+    "val_accuracy_antes_de_ajuste": 0.9091,
+    "val_accuracy_por_epoca": [
+      0.9163,
+      0.924,
+      0.9247
+    ],
+    "segundos": 217.8,
+    "epocas": 3,
+    "lr_inicial": 0.0002,
+    "dispersion_lograda": 0.5
+  },
+  "estructurada_alineada": {
+    "val_accuracy_antes_de_ajuste": 0.2178,
+    "val_accuracy_por_epoca": [
+      0.8905,
+      0.8993,
+      0.9034,
+      0.9102,
+      0.9105,
+      0.9098
+    ],
+    "segundos": 249.3,
+    "epocas": 6,
+    "lr_inicial": 0.0005,
+    "filtros": {
+      "conv1_a": 16,
+      "conv1_b": 16,
+      "conv2_a": 48,
+      "conv2_b": 48,
+      "conv3_a": 96,
+      "conv3_b": 96
+    },
+    "parametros_antes": 305578,
+    "parametros_despues": 169498
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "cumplen": [
+    "ONNX FP32",
+    "ONNX INT8 dinámico",
+    "ONNX INT8 estático",
+    "ONNX poda magnitud 50 %",
+    "ONNX poda magnitud 50 % + INT8",
+    "ONNX poda estructurada 30 %",
+    "ONNX poda estructurada 30 % + INT8",
+    "ONNX poda alineada",
+    "ONNX poda alineada + INT8"
+  ],
+  "regla_inicial": "ONNX poda alineada + INT8",
+  "regla_final": "ONNX poda magnitud 50 % + INT8"
+}

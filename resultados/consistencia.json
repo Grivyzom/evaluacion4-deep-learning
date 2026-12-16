@@ -1,0 +1,89 @@
+{
+  "Keras original": {
+    "clases_distintas": 0,
+    "dif_max_probabilidad": 0.0,
+    "dif_media_probabilidad": 0.0
+  },
+  "ONNX FP32": {
+    "clases_distintas": 0,
+    "dif_max_probabilidad": 1.1324882507324219e-06,
+    "dif_media_probabilidad": 1.1797343546504635e-08
+  },
+  "ONNX INT8 dinámico": {
+    "clases_distintas": 36,
+    "dif_max_probabilidad": 0.11356416344642639,
+    "dif_media_probabilidad": 0.0007507730042561889
+  },
+  "ONNX INT8 estático": {
+    "clases_distintas": 66,
+    "dif_max_probabilidad": 0.1879972219467163,
+    "dif_media_probabilidad": 0.0014292148407548666
+  },
+  "ONNX poda magnitud 50 %": {
+    "clases_distintas": 272,
+    "dif_max_probabilidad": 0.8404082655906677,
+    "dif_media_probabilidad": 0.006377348676323891
+  },
+  "ONNX poda magnitud 50 % + INT8": {
+    "clases_distintas": 285,
+    "dif_max_probabilidad": 0.82764732837677,
+    "dif_media_probabilidad": 0.0065012965351343155
+  },
+  "ONNX poda estructurada 30 %": {
+    "clases_distintas": 444,
+    "dif_max_probabilidad": 0.8602167963981628,
+    "dif_media_probabilidad": 0.010096907615661621
+  },
+  "ONNX poda estructurada 30 % + INT8": {
+    "clases_distintas": 420,
+    "dif_max_probabilidad": 0.8614775538444519,
+    "dif_media_probabilidad": 0.010027957148849964
+  },
+  "ONNX poda alineada": {
+    "clases_distintas": 506,
+    "dif_max_probabilidad": 0.8938130736351013,
+    "dif_media_probabilidad": 0.011707345023751259
+  },
+  "ONNX poda alineada + INT8": {
+    "clases_distintas": 500,
+    "dif_max_probabilidad": 0.8921705484390259,
+    "dif_media_probabilidad": 0.011725612916052341
+  },
+  "_modelo_onnx": {
+    "opset": 17,
+    "ir": 8,
+    "onnx": "1.23.2",
+    "entrada": [
+      [
+        "imagen",
+        [
+          "unk__57",
+          28,
+          28,
+          1
+        ]
+      ]
+    ],
+    "salida": [
+      [
+        "Identity:0",
+        [
+          "unk__58",
+          10
+        ]
+      ]
+    ],
+    "operadores": [
+      "Add",
+      "Conv",
+      "GlobalAveragePool",
+      "MatMul",
+      "MaxPool",
+      "Mul",
+      "Relu",
+      "Reshape",
+      "Softmax",
+      "Squeeze"
+    ]
+  }
+}

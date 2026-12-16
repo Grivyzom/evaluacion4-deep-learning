@@ -1,0 +1,21 @@
+{
+  "activa": "v1.1.0",
+  "versiones": {
+    "v1.0.0": {
+      "archivo": "cnn_fp32.onnx",
+      "variante": "ONNX FP32",
+      "sha256": "0ee194ea076074908b4fd54d0730e5ebce0a2299377da951c7a1c72fb6c99d85",
+      "accuracy_prueba": 0.9101,
+      "f1_macro_prueba": 0.9096,
+      "nota": "Equivalente al modelo de la Evaluación 3. Versión estable para reversión."
+    },
+    "v1.1.0": {
+      "archivo": "cnn_poda_magnitud_int8.onnx",
+      "variante": "ONNX poda 50 % + INT8",
+      "sha256": "3c8efdd78435fe6063ec1924292ba62c63bad36a09fc49eabfe45a0de2a0689f",
+      "accuracy_prueba": 0.913,
+      "f1_macro_prueba": 0.9123,
+      "nota": "Versión de producción seleccionada."
+    }
+  }
+}
